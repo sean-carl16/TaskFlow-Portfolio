@@ -23,7 +23,7 @@ TaskFlow is a full-stack, multi-user task management web application built using
 ![Taskflow Dashboard](screenshots/dashboard.png)
 
 ### Create Task
-![Taskflow Creeate Task](screenshots/create-task.png)
+![Taskflow Create Task](screenshots/create-task.png)
 
 ### Task Details
 ![Taskflow Task Details](screenshots/task-details.png)
