@@ -17,6 +17,29 @@ TaskFlow is a full-stack, multi-user task management web application built using
 - Responsive web design
 - Automated backend testing
 
+## Application Preview
+
+### Dashboard
+![Taskflow Dashboard](screenshots/dashboard.png)
+
+### Create Task
+![Taskflow Creeate Task](screenshots/create-task.png)
+
+### Task Details
+![Taskflow Task Details](screenshots/task-details.png)
+
+### Edit Task
+![Taskflow Edit Task](screenshots/edit-task.png)
+
+### Delete Task
+![Taskflow Delete Task](screenshots/delete-task.png)
+
+### Login
+![Taskflow Login](screenshots/login.png)
+
+### Mobile Dashboard
+![Taskflow Mobile Dashboard](screenshots/mobile.png)
+
 ## Technology Stack
 
 - Python
