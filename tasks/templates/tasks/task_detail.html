@@ -1,0 +1,70 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}
+    TaskFlow | {{ task.title }}
+{% endblock %}
+
+{% block content %}
+    <div class="task-details">
+        <h1>Task Details</h1>
+        
+        <div class="task-detail-card">
+            
+            <p>
+                <i class="fa-solid fa-diagram-project"></i>
+                Task #{{ task.id }}
+            </p>
+
+            <h2>{{ task.title }}</h2>
+
+            <p>
+                <strong>Priority:</strong>
+
+                <span class="priority-{{ task.priority|lower }}">
+                    {{ task.priority }}
+                </span>
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+
+                {% if task.completed %}
+                    <span class="badge badge-completed">
+                        Completed
+                    </span>
+                {% else %}
+                    <span class="badge badge-pending">
+                        Pending
+                    </span>   
+                {% endif %}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ task.description|default:"No description provided." }}
+            </p>
+
+            <p>
+                <strong>Created at:</strong>
+                {% comment %} e.g. December 11, 2026, 3:05 PM {% endcomment %}
+                {{ task.created_at|date:"F j, Y, g:i A" }}
+            </p>
+
+            <div class="detail-actions">
+                <a href="{% url 'tasks:task_update' task.id %}" class="btn-primary">
+                    <i class="fa-regular fa-pen-to-square" title="Edit"></i>
+                    Edit Task
+                </a>
+
+                <a href="{% url 'tasks:task_delete' task.id %}" class="btn-danger">
+                    <i class="fa-regular fa-trash-can" title="Delete"></i>
+                    Delete Task
+                </a>
+
+                <a href="{% url 'tasks:dashboard' %}" class="back-db">
+                    Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

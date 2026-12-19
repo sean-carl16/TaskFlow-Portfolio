@@ -1,0 +1,24 @@
+# Excludes the local virtual environment
+.venv/
+venv/
+
+# Excludes generated Python cache directories
+__pycache__/
+
+# Excludes compiled Python bytecode
+*.py[cod]
+
+# Local databases and backups
+db.sqlite3
+db_backup*.sqlite3
+
+# Excludes local environment variables and potential secrets
+.env
+
+# Collected static files
+staticfiles/
+
+# Practice files
+practice.py
+practice_dashboard.py
+task.py

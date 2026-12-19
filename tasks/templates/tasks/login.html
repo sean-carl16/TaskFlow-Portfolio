@@ -1,0 +1,32 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}
+    TaskFlow | Login
+{% endblock %}
+
+{% block content %}
+    <div class="login-form">
+        <h1>Login</h1>
+
+        <form method="post" class="task-form">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <input type="hidden" name="next" value="{{ next }}">
+            
+            <button type="submit" class="login-button">
+                Login
+            </button>
+
+            <p>
+                Don't have an account?
+                <a href="{% url 'tasks:register' %}">
+                    Register
+                </a>
+            </p>
+
+        </form>
+    </div>
+{% endblock %}

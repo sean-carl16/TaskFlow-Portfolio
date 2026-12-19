@@ -1,0 +1,215 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}
+    {{ app_name }} | Dashboard
+{% endblock %}
+
+{% block content %}
+    <div class="dashboard">
+        <h1>{{ app_name }} Dashboard</h1>
+
+        <a href="{% url 'tasks:task_create' %}" class="btn-primary">
+            <i class="fa-solid fa-plus"></i> Create Task
+        </a>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2>
+                    <i class="fa-solid fa-list-check"></i>
+                    {{ total_tasks }}
+                </h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed Tasks</p>
+                <h2 class="completed-task">
+                    <i class="fa-regular fa-circle-check"></i>
+                    {{ completed_tasks }}
+                </h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Tasks</p>
+                <h2 class="pending-task">
+                    <i class="fa-regular fa-clock"></i>
+                    {{ pending_tasks }}
+                </h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Completion Rate</p>
+                <h2 class="completion-rate">
+                    <i class="fa-solid fa-bars-progress"></i>
+                    {{ completion_rate }}%
+                </h2>
+            </div>
+
+        </div>
+
+        {% if completion_rate == 100 %}
+            <p>All tasks are completed!</p>
+        {% elif completion_rate > 0 %}
+            <p>Tasks are currently in progress.</p>
+        {% else %}
+            <p>No tasks have been completed.</p>
+        {% endif %}
+
+        <h2>Task List</h2>
+
+        {% comment %} Search Field {% endcomment %}
+        <form
+            method="GET"
+            action="{% url 'tasks:dashboard' %}"
+            class="dashboard-search"
+        >
+            <input 
+                type="search"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search tasks..."
+                aria-label="Search tasks"
+            >
+
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
+            </button>
+
+            {% if search %}
+                <a href="{% url 'tasks:dashboard' %}" class="clear">Clear</a>
+            {% endif %}
+        </form>
+
+        <div class="filter-group">
+
+            <div class="priority-filter">
+                <label for="priorityFilter">
+                    <i class="fa-solid fa-sort"></i>
+                    Filter by priority:
+                </label>
+
+                <select id="priorityFilter">
+                    <option value="all">All Tasks</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+
+            <div class="status-filter">
+                <label for="statusFilter">
+                    <i class="fa-solid fa-sort"></i>
+                    Filter by status:
+                </label>
+
+                <select id="statusFilter">
+                    <option value="all">All Tasks</option>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for task in tasks %}
+                    <tr
+                        data-status="{% if task.completed %}completed{% else %}pending{% endif %}"
+                        data-priority="{{ task.priority|lower }}"
+                    >
+                        <td>{{ task.id }}</td>
+                        
+                        <td>
+                            <a href="{% url 'tasks:task_detail' task.id %}" class="task-title">
+                                {{ task.title }}
+                            </a>
+                        </td>
+
+                        <td class="priority-{{ task.priority|lower }}">
+                            {{ task.priority }}
+                        </td>
+
+                        {% if task.completed %}
+                            <td>
+                                <span class="badge badge-completed">
+                                    <i class="fa-regular fa-circle-check"></i>
+                                    Completed
+                                </span>
+                            </td>
+                        {% else %}
+                            <td>
+                                <span class="badge badge-pending">
+                                    <i class="fa-regular fa-clock"></i>
+                                    Pending
+                                </span>
+                            </td>
+                        {% endif %}
+
+                        <td>
+                            <div class="task-actions">
+                                <a href="{% url 'tasks:task_detail' task.id %}" class="view-action">
+                                    <i class="fa-regular fa-eye" title="View"></i>
+                                </a>
+
+                                <a href="{% url 'tasks:task_update' task.id %}" class="edit-action">
+                                    <i class="fa-regular fa-pen-to-square" title="Edit"></i>
+                                </a>
+
+                                <a href="{% url 'tasks:task_delete' task.id %}" class="delete-action">
+                                    <i class="fa-regular fa-trash-can" title="Delete"></i>
+                                </a>
+                            
+                                <form 
+                                    method="post"
+                                    action="{% url 'tasks:task_toggle' task.id %}"
+                                    class="inline-form"
+                                >
+                                    {% csrf_token %}
+
+                                    {% if task.completed %}
+                                        <button type="submit" class="btn-pending">
+                                            <i class="fa-solid fa-clock-rotate-left"></i>
+                                            Mark Pending
+                                        </button>
+                                    {% else %}
+                                        <button type="submit" class="btn-completed">
+                                            <i class="fa-solid fa-check-double"></i>
+                                            Mark Completed
+                                        </button>
+                                    {% endif %}
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                {% empty %}
+                    {% if search %}
+                        <tr>
+                            <td colspan="5">No tasks match your search.</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="5">No tasks available.</td>
+                        </tr>
+                    {% endif %}
+                {% endfor %}
+                    <tr id="filter-nomatch" hidden>
+                        <td colspan="5">No tasks match your filters.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

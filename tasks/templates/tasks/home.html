@@ -1,0 +1,22 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}
+    {{ app_name }}
+{% endblock %}
+
+{% block content %}
+    <h1>Welcome to {{ app_name }}</h1>
+
+    <h2>Hello, {{ username }}!</h2>
+
+    <p>{{ description }}</p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'tasks:dashboard' %}" class="dashboard">Go to Dashboard</a>
+    {% else %}
+        <p>
+            <a href="{% url 'tasks:login' %}">Login</a> to manage your tasks now.
+        </p>
+    {% endif %}
+    
+{% endblock %}
