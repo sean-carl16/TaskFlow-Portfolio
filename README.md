@@ -53,14 +53,70 @@ TaskFlow is a full-stack, multi-user task management web application built using
 
 ## Local Installation
 
-1. Clone the repository.
-2. Create a Python virtual environment using `python -m venv .venv`.
-3. Activate the virtual environment.
-4. Install dependencies using `pip install -r requirements.txt`.
-5. Set the `DJANGO_SECRET_KEY` environment variable.
-6. Apply migrations using `python manage.py migrate`.
-7. Start the server using `python manage.py runserver`.
-8. Open `http://127.0.0.1:8000/`.
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sean-carl16/TaskFlow-Portfolio.git
+cd TaskFlow-Portfolio
+```
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+Windows (PowerShell):
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Generate and set a Django secret key
+
+Windows (PowerShell):
+
+```powershell
+$env:DJANGO_SECRET_KEY = python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+macOS/Linux:
+
+```bash
+export DJANGO_SECRET_KEY=$(python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())")
+```
+
+Set this variable again when starting a new terminal session.
+
+### 6. Apply database migrations
+
+```bash
+python manage.py migrate
+```
+
+### 7. Start the development server
+
+```bash
+python manage.py runserver
+```
+
+### 8. Open the application
+
+http://127.0.0.1:8000/
 
 ## Automated Testing
 
